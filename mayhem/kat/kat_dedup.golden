@@ -1,0 +1,16 @@
+before 9
+after 5
+type 1 kind 1 name 'unsigned int' ref 0
+type 2 kind 4 name 'node' ref 0
+type 3 kind 2 name '' ref 2
+type 4 kind 8 name 'node_fwd_t' ref 2
+type 5 kind 8 name 'node_t' ref 2
+struct node {
+	unsigned int val;
+	struct node *next;
+};
+
+typedef struct node node_fwd_t;
+
+typedef struct node node_t;
+

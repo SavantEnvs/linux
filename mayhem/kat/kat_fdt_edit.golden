@@ -1,0 +1,50 @@
+packed 911
+/dts-v1/;
+
+/ {
+	model = "mayhem-kat-board-rev2";
+	compatible = "mayhem,kat", "ti,am335x", "mayhem,kat-rev2";
+	#address-cells = <0x01>;
+	#size-cells = <0x01>;
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		cpu@0 {
+			device_type = "cpu";
+			reg = <0x00>;
+			clock-frequency = <0x3b9aca00>;
+		};
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		ranges;
+
+		i2c@4802a000 {
+			wakeup-source;
+			clock-frequency = <0x61a80>;
+			reg = <0x4802a000 0x1000>;
+			compatible = "ti,omap4-i2c";
+		};
+
+		serial@44e09000 {
+			compatible = "ti,am3352-uart";
+			reg = <0x44e09000 0x2000>;
+			interrupts = <0x49>;
+			interrupt-parent = <0x01>;
+			status = "okay";
+		};
+
+		gpio@44e07000 {
+			compatible = "ti,omap4-gpio";
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			reg = <0x44e07000 0x1000>;
+			phandle = <0x01>;
+		};
+	};
+};

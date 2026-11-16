@@ -1,0 +1,154 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	testcase-data-2 {
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+
+		electric_1: substation@100 {
+			compatible = "ot,big-volts-control";
+			reg = <0x100 0x100>;
+			status = "okay";
+			phandle = <0x03>;
+
+			hvac_2: hvac-large-1 {
+				phandle = <0x09>;
+				cool-range = <0x41 0x50>;
+				heat-range = <0x28 0x4b>;
+				compatible = "ot,hvac-large";
+			};
+
+			hvac_1: hvac-medium-1 {
+				compatible = "ot,hvac-medium";
+				heat-range = <0x32 0x4b>;
+				cool-range = <0x3c 0x50>;
+				phandle = <0x01>;
+			};
+
+			spin_ctrl_1: motor-1 {
+				compatible = "ot,ferris-wheel-motor";
+				spin = "clockwise";
+				rpm_avail = <0x32>;
+				phandle = <0x04>;
+			};
+
+			spin_ctrl_2: motor-8 {
+				compatible = "ot,roller-coaster-motor";
+				phandle = <0x02>;
+			};
+		};
+
+		rides_1: fairway-1 {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			compatible = "ot,rides";
+			status = "okay";
+			orientation = <0x7f>;
+			phandle = <0x05>;
+
+			ride_200: ride@200 {
+				phandle = <0x0a>;
+				gondola-capacity = <0x06>;
+				gondolas = <0x10>;
+				spin-rph = <0x1e>;
+				spin-controller = <0x04 0x03>;
+				hvac-zone-names = "operator", "snack-bar";
+				hvac-zones = <0x0c 0x05>;
+				hvac-thermostat = <0x1b 0x20>;
+				hvac-provider = <0x09>;
+				reg = <0x200 0x100>;
+				compatible = "ot,ferris-wheel";
+				#size-cells = <0x01>;
+				#address-cells = <0x01>;
+
+				ride_200_right: track@20 {
+					phandle = <0x0c>;
+					reg = <0x20 0x10>;
+				};
+
+				ride_200_left: track@10 {
+					phandle = <0x0b>;
+					reg = <0x10 0x10>;
+				};
+			};
+
+			ride@100 {
+				#address-cells = <0x01>;
+				#size-cells = <0x01>;
+				compatible = "ot,roller-coaster";
+				reg = <0x100 0x100>;
+				hvac-provider = <&hvac_1>;
+				hvac-thermostat = <0x1d>;
+				hvac-zones = <0x0e>;
+				hvac-zone-names = "operator";
+				spin-controller = <&spin_ctrl_2>, <0x05>, <&spin_ctrl_2>, <0x07>;
+				spin-controller-names = "track_1", "track_2";
+				queues = <0x02>;
+
+				track@30 {
+					incline-up = <0x30 0x20 0x10>;
+					reg = <0x30 0x10>;
+				};
+
+				track@40 {
+					incline-up = <0x2f 0x1f 0x0f>;
+					reg = <0x40 0x10>;
+				};
+			};
+		};
+
+		lights_1: lights@30000 {
+			compatible = "ot,work-lights";
+			reg = <0x30000 0x1000>;
+			status = "disabled";
+			phandle = <0x06>;
+		};
+
+		lights_2: lights@40000 {
+			color = "purple", "white", "red", "green";
+			compatible = "ot,show-lights";
+			reg = <0x40000 0x1000>;
+			status = "okay";
+			rate = <0x03 0x100>;
+			phandle = <0x07>;
+		};
+
+		retail_1: vending@50000 {
+			reg = <0x50000 0x1000>;
+			compatible = "ot,tickets";
+			status = "disabled";
+			phandle = <0x08>;
+		};
+	};
+
+	__symbols__ {
+		ride_200_right = "/testcase-data-2/fairway-1/ride@200/track@20";
+		ride_200_left = "/testcase-data-2/fairway-1/ride@200/track@10";
+		ride_200 = "/testcase-data-2/fairway-1/ride@200";
+		hvac_2 = "/testcase-data-2/substation@100/hvac-large-1";
+		electric_1 = "/testcase-data-2/substation@100";
+		hvac_1 = "/testcase-data-2/substation@100/hvac-medium-1";
+		spin_ctrl_1 = "/testcase-data-2/substation@100/motor-1";
+		spin_ctrl_2 = "/testcase-data-2/substation@100/motor-8";
+		rides_1 = "/testcase-data-2/fairway-1";
+		lights_1 = "/testcase-data-2/lights@30000";
+		lights_2 = "/testcase-data-2/lights@40000";
+		retail_1 = "/testcase-data-2/vending@50000";
+	};
+
+	__local_fixups__ {
+
+		testcase-data-2 {
+
+			fairway-1 {
+
+				ride@100 {
+					hvac-provider = <0x00>;
+					spin-controller = <0x00 0x08>;
+				};
+			};
+		};
+	};
+};
